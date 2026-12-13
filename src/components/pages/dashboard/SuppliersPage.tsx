@@ -24,6 +24,8 @@ export default function SuppliersPage() {
   const [editingSupplier, setEditingSupplier] = useState(null);
   const { openBar, setOpenBar, setSidebarData } = useContext(SidebarContext);
   const { data: suppliers = [], meta, links, error, isLoading } = useFetcher(url);
+  const { data: currentUser } = useFetcher(API_ENDPOINTS.CURRENT_USER);
+  const isAdmin = currentUser?.role?.toString().toLowerCase() === 'admin';
   const closeCreateModal = () => setCreateModalOpen(false);
   const closeEditModal = () => setEditingSupplier(null);
   const columns = [
@@ -82,11 +84,11 @@ export default function SuppliersPage() {
               updateList={setUrl}
               columns={columns}
               entities="suppliers"
-              actions={actions}
+              actions={isAdmin ? actions : null}
             />
             <SidebarContentSelector target={openBar.target} />
-            <SupplierModal isOpen={isCreateModalOpen} onClose={closeCreateModal} />
-            <SupplierModal isOpen={Boolean(editingSupplier)} onClose={closeEditModal} supplier={editingSupplier} />
+            {isAdmin && <SupplierModal isOpen={isCreateModalOpen} onClose={closeCreateModal} />}
+            {isAdmin && <SupplierModal isOpen={Boolean(editingSupplier)} onClose={closeEditModal} supplier={editingSupplier} />}
           </ErrorBoundary>
         </ContainerOne>
       </Container>

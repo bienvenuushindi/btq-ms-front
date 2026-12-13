@@ -29,6 +29,7 @@ function SupplierList({isLoading, suppliers, selected, onUpdateSelected, title, 
                                                 price,
                                                 currency,
                                                 quantity_type,
+                                                registered_prices = [],
                                                 last_update_at,
                                             } = supplier;
 
@@ -63,6 +64,18 @@ function SupplierList({isLoading, suppliers, selected, onUpdateSelected, title, 
                                                                         >
                                                                             {shop_name}
                                                                         </RadioGroup.Label>
+                                                                        {registered_prices.length > 0 ? (
+                                                                            <div className="mb-2 mt-2 flex flex-wrap gap-1.5">
+                                                                                {registered_prices.map((registeredPrice: any, index: number) => (
+                                                                                    <span
+                                                                                        key={`${registeredPrice.quantity_type}-${index}`}
+                                                                                        className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${checked ? 'border-white/30 bg-white/20 text-white' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}`}
+                                                                                    >
+                                                                                        {registeredPrice.price} {String(registeredPrice.currency || '').toUpperCase()} / {registeredPrice.quantity_type}
+                                                                                    </span>
+                                                                                ))}
+                                                                            </div>
+                                                                        ) : null}
                                                                         <RadioGroup.Description
                                                                             as="span"
                                                                             className={`inline ${
@@ -107,7 +120,7 @@ function SupplierList({isLoading, suppliers, selected, onUpdateSelected, title, 
                                                                                 </ul>
                                                                             </div>
                                                                             {last_update_at ? (
-                                                                                <div className={`${checked ? 'text-sky-100' : 'text-slate-400'}`}>Last used: {last_update_at}</div>
+                                                                                <div className={`${checked ? 'text-sky-100' : 'text-slate-500'}`}>Last used: {last_update_at}</div>
                                                                             ) : null}
 
                                                                             <div className="flex ">

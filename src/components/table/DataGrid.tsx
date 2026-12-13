@@ -47,7 +47,8 @@ const DataGrid = ({ data, columns, tHeadProps, isLoading, loader, onSorting }: {
                       className={clsx(
                         'border-b border-slate-300 px-4 py-3.5 align-middle text-xs text-slate-600 sm:text-sm',
                         index === 0 && 'first:rounded-tl-[18px] last:rounded-tr-[18px]',
-                        column.key ? 'table-cell' : 'flex justify-start '
+                        column.key ? 'table-cell' : 'flex justify-start ',
+                        column.cellClassName
                       )}
                     >
                       {column.key ? renderCell(column, row) : renderCell(column, column.customKey)}
@@ -88,7 +89,7 @@ export const MobileDataCards = ({ columns, rows, isLoading, loader, actions, onA
         return (
           <article key={`mobile-row-${rowIndex}`} className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 shadow-[0_8px_18px_rgba(15,23,42,0.04)]">
             <div className="min-w-0 border-b border-slate-100 pb-2.5">
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
                 {titleColumn.label}
               </p>
               <div className="min-w-0 max-w-full overflow-hidden text-[13px] text-slate-900">
@@ -98,7 +99,7 @@ export const MobileDataCards = ({ columns, rows, isLoading, loader, actions, onA
             <div className="divide-y divide-slate-100">
               {detailColumns.map((column) => (
                 <div key={`mobile-row-${rowIndex}-${column.key}-${column.label}`} className="grid min-w-0 gap-1 py-2.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-500">
                     {column.label}
                   </p>
                   <div className="min-w-0 max-w-full overflow-hidden break-words text-[13px] leading-5 text-slate-700">
@@ -119,7 +120,7 @@ export const MobileDataCards = ({ columns, rows, isLoading, loader, actions, onA
                       type="button"
                       key={`mobile-action-${rowIndex}-${actionIndex}`}
                       onClick={() => onActionClick?.(action, row, label)}
-                      className="inline-flex min-h-9 min-w-[6rem] flex-1 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-white"
+                      className="inline-flex min-h-11 min-w-[6rem] flex-1 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-white"
                     >
                       {icon ? <span className="mr-1.5">{icon}</span> : null}
                       <span className={className}>{label}</span>
@@ -171,31 +172,55 @@ export const renderCell = (column, value: any) => {
           clsx('w-full rounded-2xl border-2 border-solid border-gray px-3 py-1.5 text-sm sm:rounded-3xl sm:px-6 sm:py-2 sm:text-lg ', column.className)
         }
         onChange={column.action}/>;
-    case 'button':
-      return (
-        <Button size="sm" variant="secondary" onClick={() => column.action(value)}>
-          {typeof column.label === 'function' ? column.label(value) : column.label}
-        </Button>
-      );
-    case 'details':
+    case 'button': {
+      const buttonLabel = typeof column.label === 'function' ? column.label(value) : column.label;
+      const buttonDisabled = typeof column.disabled === 'function' ? column.disabled(value) : column.disabled;
+      const buttonLoading = typeof column.loading === 'function' ? column.loading(value) : column.loading;
       return (
         <Button
+          type="button"
           size="sm"
-          variant="secondary"
+          variant={column.variant || 'secondary'}
+          className={clsx('h-8 rounded-md px-2.5 text-xs', column.className)}
+          disabled={buttonDisabled || buttonLoading}
+          aria-busy={buttonLoading || undefined}
+          aria-label={typeof buttonLabel === 'string' ? buttonLabel : column.ariaLabel}
+          title={column.title || column.ariaLabel}
+          onClick={() => column.action(value)}
+        >
+          {buttonLoading ? (column.loadingLabel || 'Loading…') : buttonLabel}
+        </Button>
+      );
+    }
+    case 'details': {
+      const detailsLabel = typeof column.label === 'function' ? column.label(value) : column.label;
+      const detailsDisabled = typeof column.disabled === 'function' ? column.disabled(value) : column.disabled;
+      const detailsLoading = typeof column.loading === 'function' ? column.loading(value) : column.loading;
+      return (
+        <Button
+          type="button"
+          size="sm"
+          variant={column.variant || 'secondary'}
+          className={clsx('h-8 rounded-md px-2.5 text-xs', column.className)}
+          disabled={detailsDisabled || detailsLoading}
+          aria-busy={detailsLoading || undefined}
+          aria-label={typeof detailsLabel === 'string' ? detailsLabel : column.ariaLabel}
+          title={column.title || column.ariaLabel}
           onClick={() => {
             column.action(value);
           }}
         >
-          {typeof column.label === 'function' ? column.label(value) : column.label}
+          {detailsLoading ? (column.loadingLabel || 'Loading…') : detailsLabel}
         </Button>
       );
+    }
     case 'picture':
       return (
         <div className="flex items-center">
           <Image
             src={transformedValue}
             alt="Image"
-            className="h-9 w-9 rounded-full border border-slate-200 bg-white object-cover"
+            className="h-11 w-11 rounded-full border border-slate-200 bg-white object-cover"
             width={36}
             height={36}
             priority
@@ -228,17 +253,17 @@ export const RenderTableHead = ({ columns, onSorting, tHeadProps }) => {
       {columns.map((column) => (
         <th
           scope="col"
-          className="border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-left first:rounded-tl-[18px] last:rounded-tr-[18px]"
+          className={clsx("border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-left first:rounded-tl-[18px] last:rounded-tr-[18px]", column.headClassName)}
           {...tHeadProps}
           key={`thead-${column.key as React.Key}-${column.label}`}
         >
-          <div className="flex items-center justify-start gap-1.5">
-            <span className="py-1 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 sm:text-xs">{column.label}</span>
+          <div className={clsx("flex items-center gap-1.5", column.align === 'right' ? 'justify-end' : 'justify-start')}>
+            <span className="py-1 text-left text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 sm:text-xs">{column.label}</span>
             {column.sortable && (
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-6 w-6 rounded-full bg-transparent p-0 text-slate-400 shadow-none hover:bg-slate-100 hover:text-slate-600 focus-visible:bg-slate-100"
+                className="h-6 w-6 rounded-full bg-transparent p-0 text-slate-500 shadow-none hover:bg-slate-100 hover:text-slate-600 focus-visible:bg-slate-100"
                 onClick={() => handleSort(column.key)}
               >
                 {params.sort === column.key ? (

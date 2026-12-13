@@ -11,7 +11,13 @@ export default function SearchSupplierResults({url, action, supplierId}) {
     const previousSelected = selected;
     setSelected(id);
     const supplier = suppliers.find((item) => item.id === id);
-    const accepted = action(supplier ? {...supplier, price: 0, quantity_type: ''} : {id: id, price: 0, quantity_type: ''});
+    const registeredPrice = supplier?.registered_prices?.[0];
+    const accepted = action(supplier ? {
+      ...supplier,
+      price: registeredPrice?.price || 0,
+      currency: registeredPrice?.currency || supplier.currency,
+      quantity_type: registeredPrice?.quantity_type || '',
+    } : {id: id, price: 0, quantity_type: ''});
     if (accepted === false) setSelected(previousSelected);
   };
 
@@ -33,7 +39,7 @@ export default function SearchSupplierResults({url, action, supplierId}) {
         </div>
       ) : suppliers.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-500">
-          No matching suppliers found. Try a different search term.
+          No eligible matching suppliers found for this product variant.
         </div>
       ) : (
         <SupplierList

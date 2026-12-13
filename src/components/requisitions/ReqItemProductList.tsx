@@ -56,7 +56,7 @@ export default function ReqItemProductList({details, revalidate}) {
             <Card className='w-full rounded-[26px] border-slate-200/90 bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.04)]'>
                 <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-slate-400">Line items</p>
+                        <p className="text-xs uppercase tracking-[0.28em] text-slate-500">Line items</p>
                         <Text intent="tertiary" size="large" className="text-lg font-extrabold md:text-xl">Items in this requisition</Text>
                         <p className="mt-1 text-xs text-slate-500 md:text-sm">
                             {isArchived

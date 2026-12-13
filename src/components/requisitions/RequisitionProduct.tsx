@@ -1,7 +1,7 @@
 import InfoItem from '@/components/InfoItem';
 import Card from '@/components/utils/wrappers/Card';
 import React from 'react';
-import {getImageUrls} from '@/lib/helper';
+import {getProductImageUrls} from '@/lib/helper';
 import Divider from '@/components/utils/Divider';
 import Carousel from '@/components/carousel/Carousel';
 import DateDisplay from "@/components/DateDisplay";
@@ -11,7 +11,7 @@ export default function RequisitionProduct({product}) {
     return (
         <Card className="flex flex-col gap-4 rounded-[22px] border border-slate-200/90 bg-white p-4 md:flex-row">
             <div id="carousel" className="w-full rounded-[18px] border border-slate-200 bg-slate-50 p-2 shadow-sm md:w-[280px] md:shrink-0">
-                <Carousel images={getImageUrls(product.image_urls || [])}
+                <Carousel images={getProductImageUrls(product.image_urls)}
                           style={{height: 260, width: 260}}
                           wrapperClassName="mb-0 w-full max-w-full"/>
             </div>

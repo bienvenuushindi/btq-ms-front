@@ -42,7 +42,7 @@ export default function RequisitionProductSearchResults({url, setItems, oldItems
             >
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
                     <span>Result {index + 1}</span>
                     <span className="text-slate-300">•</span>
                     <span>{product.details.length} variant{product.details.length === 1 ? '' : 's'}</span>
@@ -80,12 +80,12 @@ export default function RequisitionProductSearchResults({url, setItems, oldItems
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="text-sm font-semibold text-slate-900">{item.name}</p>
                             {alreadyIncluded ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
                                 <CheckCircle size={12} />
                                 Already in requisition
                               </span>
                             ) : isSelected ? (
-                              <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700">
+                              <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
                                 Selected
                               </span>
                             ) : null}

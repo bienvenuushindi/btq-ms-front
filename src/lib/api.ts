@@ -123,6 +123,8 @@ export function deleteItem(path) {
 }
 
 export const API_ENDPOINTS = {
+    CATEGORY_CATALOG: `${API_URL}/categories/catalog`,
+    SHOP_CATEGORIES: `${API_URL}/categories/shop`,
     // Products
     SEARCH_PRODUCTS: `${API_URL}/products/search`,
     PRODUCT_STATS: `${API_URL}/products/stats`,

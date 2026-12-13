@@ -85,7 +85,7 @@ const InputFileImage = () => {
               <>
                 <Camera size={32} color="#94a3b8"/>
                 <span className="mt-2 text-center text-xs font-semibold sm:mt-3 sm:text-sm">Upload photos</span>
-                <span className="mt-1 text-center text-xs text-slate-400">PNG, JPG, WEBP up to 5 files</span>
+                <span className="mt-1 text-center text-xs text-slate-500">PNG, JPG, WEBP up to 5 files</span>
               </>}
           </a>
         </label>

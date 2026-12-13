@@ -69,7 +69,7 @@ export default function Requisition() {
                                             <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
                                                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                                                     <div>
-                                                        <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px] sm:tracking-[0.28em]">Requisition overview</p>
+                                                        <p className="text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.28em]">Requisition overview</p>
                                                         <h2 className="mt-1.5 font-display text-lg font-bold text-slate-900 sm:mt-2 sm:text-xl md:text-[1.45rem]">
                                                             Requisition #{requisition.id}
                                                         </h2>
@@ -82,14 +82,18 @@ export default function Requisition() {
                                                             active={!requisition.archived}
                                                             activeLabel="Active"
                                                             inactiveLabel="Archived"
-                                                            className="rounded-full border border-slate-200 bg-white !px-2 !py-0.5 text-[11px]"
+                                                            className="rounded-full border border-slate-200 bg-white !px-2 !py-0.5 text-xs"
                                                         />
                                                         <Button
                                                             type="button"
-                                                            intent={requisition.archived ? 'primary' : 'danger'}
+                                                            intent="none"
                                                             size="small"
                                                             onClick={updateRequisitionStatus}
-                                                            className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
+                                                            className={`inline-flex h-8 min-h-8 items-center gap-1.5 rounded-lg border px-2.5 py-0 text-xs font-semibold shadow-none ${
+                                                                requisition.archived
+                                                                    ? 'border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100'
+                                                                    : 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                                                            }`}
                                                         >
                                                             {requisition.archived ? <RotateCcw size={13}/> : <Archive size={13}/>}
                                                             {requisition.archived ? 'Restore' : 'Archive'}
@@ -102,7 +106,7 @@ export default function Requisition() {
                                         <Card className="w-full min-w-0 rounded-2xl border-slate-200/90 bg-white p-3 shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:rounded-[26px] sm:p-5">
                                             <div className="space-y-3 sm:space-y-4">
                                                 <div>
-                                                    <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-[11px] sm:tracking-[0.28em]">Quick summary</p>
+                                                    <p className="text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.28em]">Quick summary</p>
                                                     <h3 className="mt-1.5 font-display text-base font-bold text-slate-900 sm:mt-2 sm:text-lg md:text-[1.25rem]">At a glance</h3>
                                                 </div>
                                                 <div className="grid gap-3">
@@ -112,7 +116,7 @@ export default function Requisition() {
                                                                 <Package size={18}/>
                                                             </span>
                                                             <div>
-                                                                <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">Items in requisition</p>
+                                                                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Items in requisition</p>
                                                                 <p className="text-base font-bold text-slate-900">{itemsCount}</p>
                                                             </div>
                                                         </div>
@@ -123,7 +127,7 @@ export default function Requisition() {
                                                                 <ShoppingCart size={18}/>
                                                             </span>
                                                             <div>
-                                                                <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">Items purchased</p>
+                                                                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Items purchased</p>
                                                                 <p className="text-base font-bold text-slate-900">{purchasedItemsCount}</p>
                                                             </div>
                                                         </div>
@@ -134,7 +138,7 @@ export default function Requisition() {
                                                                 <Calendar size={18}/>
                                                             </span>
                                                             <div>
-                                                                <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">Scheduled date</p>
+                                                                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Scheduled date</p>
                                                                 <p className="text-base font-bold text-slate-900">{requisition.date || 'No date'}</p>
                                                             </div>
                                                         </div>

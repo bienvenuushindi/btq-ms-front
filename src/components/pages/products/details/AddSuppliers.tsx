@@ -35,7 +35,7 @@ export default function AddSupplier({productDetailID = null, closeExternalModal 
         isOpen={modalIsOpen}
         onRequestClose={closeModal}
       >
-        <ModalContent>
+        <ModalContent className="max-w-2xl">
           <ModalHeader closeModal={closeModal} title={isSupplier ? 'Add Product Pricing' : 'Add Supplier'}/>
           <ModalBody>
              <PriceDetailForm

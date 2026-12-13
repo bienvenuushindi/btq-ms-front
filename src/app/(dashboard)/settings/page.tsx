@@ -22,7 +22,7 @@ export default function SettingsPage() {
         <ContainerOne>
           <Card className="w-full min-w-0 max-w-4xl rounded-2xl border-slate-200/90 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.04)] sm:rounded-[30px]">
             <CardHeader className="border-b border-slate-200/90 px-3 pb-4 pt-4 sm:px-6 sm:pb-6">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.32em]">Platform settings</p>
+              <p className="text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.32em]">Platform settings</p>
               <CardTitle className="font-display text-xl font-bold text-slate-900 sm:text-4xl">{BRAND_NAME} Controls</CardTitle>
               <CardDescription>
                 Core operating defaults for the marketplace workspace.

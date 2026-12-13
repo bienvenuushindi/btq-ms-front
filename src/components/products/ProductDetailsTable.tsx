@@ -7,7 +7,7 @@ import {useParams} from 'next/navigation';
 import Image from 'next/image';
 import EntityTable from '@/components/table/EntityTable';
 import DateDisplay from "@/components/DateDisplay";
-import {getImageUrls} from '@/lib/helper';
+import {getProductImageUrls} from '@/lib/helper';
 import Badge from '@/components/utils/Badge';
 import {useFetcher} from '@/app/hooks/useFetcher';
 import {API_ENDPOINTS} from '@/lib/api';
@@ -61,7 +61,7 @@ export const ProductDetailsTable = ({product, isLoading}) => {
       type: 'text',
       label: 'Variants',
       dataTransformation: (value: any, row: any) => {
-        const imageSrc = getImageUrls(row.image_urls || [])[0] || '/images/product-placeholder.png';
+        const imageSrc = getProductImageUrls(row.image_urls)[0];
 
         return (
           <div className="flex min-w-0 items-center gap-3">

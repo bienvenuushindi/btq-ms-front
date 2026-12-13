@@ -10,6 +10,8 @@ export const buttonClasses = cva(
     'duration-200',
     'ease-in-out',
     'focus:outline-0',
+    'min-h-11',
+    'rounded-lg',
   ],
   {
     variants: {
@@ -42,9 +44,9 @@ export const buttonClasses = cva(
         ]
       },
       size: {
-        small: ['px-2', 'py-1.5', ' text-xs'],
-        medium: ['text-sm', 'px-3', 'py-2'],
-        large: ['text-xlg', 'px-4', 'py-4'],
+        small: ['px-3', 'py-2', 'text-sm'],
+        medium: ['text-sm', 'px-4', 'py-2.5'],
+        large: ['text-lg', 'px-5', 'py-3'],
       },
     },
     defaultVariants: {

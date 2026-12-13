@@ -20,6 +20,9 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
     const router = useRouter();
     const {startNavigation} = useRouteTransition();
     let initial = {
+        name: '',
+        email: '',
+        phone_number: '',
         shop_name: '',
         address1: '',
         address2: '',
@@ -36,6 +39,7 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
         const {
             shop_name = '',
             tags = [],
+            user = {},
             address: supplierAddress = {},
         } = supplier;
 
@@ -50,6 +54,9 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
         } = supplierAddress
         const tagList = Array.isArray(tags) ? tags.join(',') : tags || '';
         initial = {
+            name: user.name || '',
+            email: user.email || '',
+            phone_number: user.phone_number || '',
             shop_name: shop_name,
             address1: address1,
             address2: address2,
@@ -94,7 +101,12 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
                 await revalidateCache({
                     prefixes: [API_ENDPOINTS.SUPPLIERS],
                 });
-                toastShow('success', 'Supplier created successfully')
+                toastShow(
+                    'success',
+                    createdSupplier?.temporary_password
+                        ? `Supplier created. Temporary password: ${createdSupplier.temporary_password}`
+                        : 'Supplier created successfully'
+                )
                 if (onSuccess) {
                     await onSuccess(createdSupplier);
                 } else {
@@ -136,6 +148,40 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
         buttonText: 'Create'
     };
     const supplierForm = [
+        ...(isAddMode ? [[
+            {
+                label: 'Account name',
+                required: true,
+                placeholder: 'Supplier account holder',
+                value: formState.name,
+                name: 'name',
+                type: 'text',
+                input_type: 'text',
+                className: '',
+                action: (e) => setFormState((s) => ({...s, name: e.target.value})),
+            },
+            {
+                label: 'Login email',
+                required: true,
+                placeholder: 'supplier@example.com',
+                value: formState.email,
+                name: 'email',
+                type: 'email',
+                input_type: 'text',
+                className: '',
+                action: (e) => setFormState((s) => ({...s, email: e.target.value})),
+            }
+        ], {
+            label: 'Account phone number',
+            required: true,
+            placeholder: 'Supplier login contact number',
+            value: formState.phone_number,
+            name: 'phone_number',
+            type: 'tel',
+            input_type: 'text',
+            className: '',
+            action: (e) => setFormState((s) => ({...s, phone_number: e.target.value})),
+        }] : []),
         [
             {
                 label: 'Shop name',
@@ -282,10 +328,12 @@ export const SupplierForm = ({supplier, onSuccess, embedded = false}: {
         <div className="w-full mx-auto">
                 <div className="mx-auto max-w-7xl">
                     <div className={clsx("mb-4", embedded && "sr-only")}>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.32em]">Suppliers</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.32em]">Suppliers</p>
                         <h2 className="mt-1.5 break-words font-display text-2xl font-bold text-slate-900 sm:mt-2 sm:text-4xl">{content.header}</h2>
                         <p className="mt-2 max-w-2xl text-sm text-slate-500 sm:mt-3 sm:text-base">
-                            Capture the supplier profile, contact details, category coverage, and supporting media in one place.
+                            {isAddMode
+                                ? 'Create the supplier login and profile together. The account receives the Supplier role only and must change the temporary password after first login.'
+                                : 'Update the supplier profile, contact details, category coverage, and supporting media.'}
                         </p>
                     </div>
                     {error && (

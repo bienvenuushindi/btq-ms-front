@@ -1,18 +1,19 @@
 'use client';
 
 import React, {useMemo, useState} from 'react';
-import {PlusCircle, Trash2} from 'react-feather';
+import {CheckCircle, PlusCircle} from 'react-feather';
 import Button from '@/components/utils/Button';
 import Badge from '@/components/utils/Badge';
-import DeleteAlert from '@/components/DeleteAlert';
 import ModalContainer from '@/components/modal/ModalContainer';
 import ModalContent from '@/components/modal/ModalContent';
 import ModalHeader from '@/components/modal/ModalHeader';
 import ModalBody from '@/components/modal/ModalBody';
 import ModalFooter from '@/components/modal/ModalFooter';
-import {API_ENDPOINTS, deleteItem, send} from '@/lib/api';
+import {API_ENDPOINTS, send} from '@/lib/api';
 import toastShow from '@/components/toast/toast-selector';
 import {revalidateCache} from '@/lib/cache';
+import Toggle from '@/components/forms/Toggle';
+import PackSizePricingCards from '@/components/products/PackSizePricingCards';
 
 const quantityTypes = [
   {code: 'unit', label: 'Unit'},
@@ -51,9 +52,11 @@ export default function SupplierShopVariantPicker({
 }) {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [variantToRemove, setVariantToRemove] = useState(null);
   const productDetails = product?.product_details;
-  const details = useMemo(() => productDetails || [], [productDetails]);
+  const details = useMemo(
+    () => Array.isArray(productDetails) ? productDetails.filter(Boolean) : [],
+    [productDetails]
+  );
   const defaultCurrency = currentUser?.default_currency || 'usd';
   const initialState = useMemo(
     () => buildInitialState(details, defaultCurrency),
@@ -83,37 +86,10 @@ export default function SupplierShopVariantPicker({
     }));
   };
 
-  const selectedDetails = details.filter((detail) => variantState[detail.id]?.selected);
-
-  const removeVariant = async () => {
-    if (!variantToRemove) return;
-
-    try {
-      await deleteItem(`/supplier_product_details/product_detail/${variantToRemove.id}`);
-      await revalidateCache({
-        prefixes: [API_ENDPOINTS.PRODUCTS, API_ENDPOINTS.PRODUCT_STATS, API_ENDPOINTS.PRODUCT_MARKET],
-        keys: product?.id ? [API_ENDPOINTS.PRODUCT_BY_ID(product.id)] : [],
-      });
-      setVariantState((prevState) => ({
-        ...prevState,
-        [variantToRemove.id]: {
-          selected: false,
-          supplier_status: true,
-          currency: defaultCurrency,
-          prices: {},
-          activeQuantityTypes: {},
-        },
-      }));
-      toastShow('success', 'Variant removed from your shop');
-      if (onSaved) {
-        await Promise.resolve(onSaved());
-      }
-    } catch (error) {
-      toastShow('error', error instanceof Error ? error.message : 'Could not remove variant from your shop');
-    } finally {
-      setVariantToRemove(null);
-    }
-  };
+  const availableDetails = details.filter(
+    (detail) => detail.supplier_status === undefined || detail.supplier_status === null
+  );
+  const selectedDetails = availableDetails.filter((detail) => variantState[detail.id]?.selected);
 
   const saveSelection = async () => {
     if (selectedDetails.length === 0) {
@@ -174,18 +150,35 @@ export default function SupplierShopVariantPicker({
         </Button>
       ) : null}
       <ModalContainer isOpen={Boolean(actualIsOpen)} onRequestClose={closeModal}>
-        <ModalContent>
+        <ModalContent className="max-w-4xl">
           <ModalHeader closeModal={closeModal} title="Add Variants To Shop"/>
           <ModalBody>
+            <div className="mb-4 flex flex-col gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold text-blue-950">Choose the variants you sell</p>
+                <p className="mt-0.5 text-xs leading-5 text-blue-700">Select a variant, set its visibility, then enable the pack sizes you offer.</p>
+              </div>
+              <Badge variant={selectedDetails.length ? 'success' : 'secondary'} size="small">
+                {selectedDetails.length} selected
+              </Badge>
+            </div>
             <div className="space-y-3">
-              {details.map((detail) => {
+              {availableDetails.length === 0 ? (
+                <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center">
+                  <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-teal-50 text-teal-600">
+                    <CheckCircle size={21}/>
+                  </span>
+                  <p className="font-semibold text-slate-900">All variants are already in your shop</p>
+                  <p className="mt-1 max-w-md text-sm leading-6 text-slate-500">Manage their visibility, prices, or removal from your shop product list.</p>
+                </div>
+              ) : availableDetails.map((detail) => {
                 const state = variantState[detail.id] || {};
                 return (
-                  <div key={detail.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+                  <div key={detail.id} className={`rounded-2xl border bg-white p-3.5 transition sm:p-4 ${state.selected ? 'border-blue-300 ring-2 ring-blue-50' : 'border-slate-200 hover:border-slate-300'}`}>
                     <label className="flex items-start gap-3">
                       <input
                         type="checkbox"
-                        className="mt-1 h-4 w-4"
+                        className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                         checked={Boolean(state.selected)}
                         onChange={(event) => updateVariant(detail.id, (prev) => ({
                           ...prev,
@@ -193,7 +186,7 @@ export default function SupplierShopVariantPicker({
                         }))}
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-slate-900">{product.name} - {detail.size}</span>
+                        <span className="block text-sm font-semibold text-slate-900 sm:text-base">{product.name} <span className="text-slate-400">/</span> {detail.size}</span>
                         <span className="mt-1 flex flex-wrap gap-2">
                           <Badge variant={detail.approval_status === 'approved' ? 'success' : 'warning'} size="small">
                             {detail.approval_status?.replace('_', ' ') || 'pending review'}
@@ -209,85 +202,52 @@ export default function SupplierShopVariantPicker({
 
                     {state.selected ? (
                       <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <label className="text-sm font-semibold text-slate-600">Shop status</label>
-                          <button
-                            type="button"
-                            className={`rounded-full px-3 py-1 text-xs font-semibold ${state.supplier_status ? 'bg-teal-50 text-teal-700 ring-1 ring-teal-200' : 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'}`}
-                            onClick={() => updateVariant(detail.id, (prev) => ({
-                              ...prev,
-                              supplier_status: !prev.supplier_status,
-                            }))}
-                          >
-                            {state.supplier_status ? 'Active' : 'Inactive'}
-                          </button>
-                          <select
-                            className="rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
-                            value={state.currency || defaultCurrency}
-                            onChange={(event) => updateVariant(detail.id, (prev) => ({
-                              ...prev,
-                              currency: event.target.value,
-                            }))}
-                          >
-                            {['fc', 'rw', 'ugx', 'usd'].map((currency) => (
-                              <option key={currency} value={currency}>{currency.toUpperCase()}</option>
-                            ))}
-                          </select>
-                          <Button
-                            type="button"
-                            size="small"
-                            intent="danger"
-                            className="rounded-2xl px-3 py-2 text-xs font-semibold"
-                            onClick={() => setVariantToRemove(detail)}
-                          >
-                            <Trash2 size={14}/>
-                            <span className="ml-2">Remove variant</span>
-                          </Button>
+                        <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[auto_1fr] sm:items-center">
+                          <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white px-3 py-2">
+                            <div>
+                              <p className="text-sm font-semibold text-slate-900">Visible</p>
+                              <p className="text-xs text-slate-500">Show to buyers</p>
+                            </div>
+                            <Toggle
+                              enabled={Boolean(state.supplier_status)}
+                              setEnabled={() => updateVariant(detail.id, (prev) => ({...prev, supplier_status: !prev.supplier_status}))}
+                            />
+                          </div>
+                          <div>
+                            <p className="mb-1.5 text-xs font-semibold text-slate-600">Currency</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {['fc', 'rw', 'ugx', 'usd'].map((currency) => (
+                                <button
+                                  key={currency}
+                                  type="button"
+                                  onClick={() => updateVariant(detail.id, (prev) => ({...prev, currency}))}
+                                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold uppercase transition ${state.currency === currency ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300'}`}
+                                >
+                                  {currency}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         </div>
 
-                        <div className="grid gap-3 md:grid-cols-3">
-                          {quantityTypes.map((quantityType) => {
-                            const isActive = Boolean(state.activeQuantityTypes?.[quantityType.code]);
-                            return (
-                              <div key={quantityType.code} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                                <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                                  <input
-                                    type="checkbox"
-                                    checked={isActive}
-                                    onChange={(event) => updateVariant(detail.id, (prev) => ({
-                                      ...prev,
-                                      activeQuantityTypes: {
-                                        ...prev.activeQuantityTypes,
-                                        [quantityType.code]: event.target.checked,
-                                      },
-                                      prices: event.target.checked ? prev.prices : {
-                                        ...prev.prices,
-                                        [quantityType.code]: '',
-                                      },
-                                    }))}
-                                  />
-                                  {quantityType.label}
-                                </label>
-                                {isActive ? (
-                                  <input
-                                    type="number"
-                                    min="0"
-                                    step="0.01"
-                                    className="mt-3 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
-                                    placeholder={`${quantityType.label} price`}
-                                    value={state.prices?.[quantityType.code] || ''}
-                                    onChange={(event) => updateVariant(detail.id, (prev) => ({
-                                      ...prev,
-                                      prices: {
-                                        ...prev.prices,
-                                        [quantityType.code]: event.target.value,
-                                      },
-                                    }))}
-                                  />
-                                ) : null}
-                              </div>
-                            );
-                          })}
+                        <div>
+                          <p className="mb-1 text-sm font-semibold text-slate-900">Prices by pack size</p>
+                          <p className="mb-3 text-xs text-slate-500">Enable only the sizes available in your shop.</p>
+                          <PackSizePricingCards
+                            currency={state.currency || defaultCurrency}
+                            activeTypes={state.activeQuantityTypes}
+                            prices={state.prices}
+                            idPrefix={`shop-variant-${detail.id}`}
+                            onToggle={(code) => updateVariant(detail.id, (prev) => ({
+                              ...prev,
+                              activeQuantityTypes: {...prev.activeQuantityTypes, [code]: !prev.activeQuantityTypes?.[code]},
+                              prices: prev.activeQuantityTypes?.[code] ? {...prev.prices, [code]: ''} : prev.prices,
+                            }))}
+                            onPriceChange={(code, price) => updateVariant(detail.id, (prev) => ({
+                              ...prev,
+                              prices: {...prev.prices, [code]: price},
+                            }))}
+                          />
                         </div>
                       </div>
                     ) : null}
@@ -299,24 +259,16 @@ export default function SupplierShopVariantPicker({
           <ModalFooter closeModal={closeModal}>
             <Button
               onClick={saveSelection}
-              disabled={isSubmitting}
+              disabled={isSubmitting || selectedDetails.length === 0}
               size="small"
               intent="primary"
               className="rounded-2xl px-4 py-2 text-sm font-semibold"
             >
-              {isSubmitting ? 'Saving...' : `Save ${selectedDetails.length || ''} variants`}
+              {isSubmitting ? 'Adding variants…' : `Add ${selectedDetails.length || 0} variants`}
             </Button>
           </ModalFooter>
         </ModalContent>
       </ModalContainer>
-      {variantToRemove ? (
-        <DeleteAlert
-          onCancel={() => setVariantToRemove(null)}
-          onDelete={removeVariant}
-          show={Boolean(variantToRemove)}
-          message={`Remove ${product.name} - ${variantToRemove.size} from your shop? This will remove your local prices and status for this variant.`}
-        />
-      ) : null}
     </>
   );
 }

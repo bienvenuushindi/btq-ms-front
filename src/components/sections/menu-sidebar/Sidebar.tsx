@@ -3,6 +3,8 @@ import SidebarLink from "@/components/sections/menu-sidebar/SidebarLink";
 import clsx from "clsx";
 import Image from 'next/image';
 import {BRAND_ADMIN_LABEL, BRAND_LOGO, BRAND_NAME} from '@/lib/brand';
+import {useFetcher} from '@/app/hooks/useFetcher';
+import {API_ENDPOINTS} from '@/lib/api';
 
 const sections = [
   {
@@ -37,6 +39,8 @@ const Sidebar = ({
   isCollapsed?: boolean,
   onCloseMobile?: () => void
 }) => {
+  const {data: currentUser} = useFetcher(API_ENDPOINTS.CURRENT_USER);
+  const showSuppliers = Boolean(currentUser) && currentUser.role?.toString().toLowerCase() !== 'supplier';
 
   const content = (
       <div className="surface-dark h-full text-primary-foreground">
@@ -66,12 +70,12 @@ const Sidebar = ({
               {sections.map((section) => (
                 <div key={section.label}>
                   {!isCollapsed && (
-                    <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                    <p className="px-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
                       {section.label}
                     </p>
                   )}
                   <ul className={clsx("m-0 list-none", isCollapsed ? 'mt-2' : 'mt-3')}>
-                    {section.links.map((link, index) => (
+                    {section.links.filter((link) => link.link !== '/suppliers' || showSuppliers).map((link, index) => (
                       <SidebarLink
                         key={`${section.label}-${index}`}
                         link={link}

@@ -76,26 +76,26 @@ canvas {
 /*}*/
 @layer base {
   :root {
-        --background: 210 33% 95%;
+        --background: 210 25% 96%;
         --foreground: 219 48% 15%;
         --card: 0 0% 100%;
         --card-foreground: 219 48% 15%;
         --popover: 0 0% 100%;
         --popover-foreground: 219 48% 15%;
-        --primary: 18 100% 60%;
+        --primary: 18 82% 39%;
         --primary-foreground: 0 0% 100%;
         --secondary: 210 31% 92%;
         --secondary-foreground: 218 38% 20%;
         --muted: 215 24% 91%;
-        --muted-foreground: 215 16% 43%;
-        --accent: 143 55% 44%;
+        --muted-foreground: 215 19% 36%;
+        --accent: 143 58% 34%;
         --accent-foreground: 0 0% 100%;
         --destructive: 0 72% 51%;
         --destructive-foreground: 0 0% 100%;
-        --border: 213 23% 86%;
-        --input: 213 23% 86%;
-        --ring: 18 100% 60%;
-        --chart-1: 18 100% 60%;
+        --border: 213 22% 82%;
+        --input: 213 22% 82%;
+        --ring: 18 82% 39%;
+        --chart-1: 18 82% 39%;
         --chart-2: 143 55% 44%;
         --chart-3: 217 81% 58%;
         --chart-4: 43 96% 56%;
@@ -135,7 +135,11 @@ canvas {
     }
   body {
     @apply bg-background text-foreground;
-    background: #edf2f7;
+    min-height: 100vh;
+    background-color: #f3f6f8;
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(186, 230, 253, 0.22), transparent 28rem),
+      radial-gradient(circle at 92% 8%, rgba(254, 215, 170, 0.16), transparent 24rem);
     }
 }
 
@@ -160,43 +164,44 @@ canvas {
     }
 
     .oasis-button {
-        background: linear-gradient(180deg, hsl(var(--primary)) 0%, #ff6f3b 100%);
-        box-shadow: 0 10px 20px rgba(255, 122, 53, 0.24);
+        background: linear-gradient(180deg, #c5521b 0%, #a94013 100%);
+        box-shadow: 0 8px 18px rgba(169, 64, 19, 0.2);
     }
 
     .oasis-input {
-        background: #eef3f9;
-        border: 1px solid rgba(207, 216, 226, 0.95);
+        background: #f5f7fa;
+        border: 1px solid #cbd5e1;
     }
 
     .oasis-field {
         background: #f8fafc;
         border: 1px solid rgba(207, 216, 226, 0.95);
-        border-radius: 1rem;
-        padding: 0.85rem 1rem;
+        border-radius: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.75rem 0.875rem;
         color: #0f172a;
         transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
     }
 
     .oasis-field:focus {
         outline: none;
-        border-color: rgba(255, 122, 53, 0.55);
-        box-shadow: 0 0 0 4px rgba(255, 122, 53, 0.12);
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 3px rgba(181, 70, 20, 0.14);
         background: #ffffff;
     }
 
     .oasis-panel {
         background: rgba(255, 255, 255, 0.98);
         border: 1px solid rgba(207, 216, 226, 0.9);
-        border-radius: 1.75rem;
+        border-radius: 1.25rem;
         box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
     }
 }
 
 @media (max-width: 640px) {
     .dashboard-mobile-shell {
-        font-size: 12px;
-        background: #ffffff;
+        font-size: 14px;
+        background: #f6f8fa;
     }
 
     .dashboard-mobile-shell .rounded-\[20px\],
@@ -219,8 +224,9 @@ canvas {
     }
 
     .oasis-field {
-        border-radius: 0.875rem;
-        padding: 0.68rem 0.78rem;
-        font-size: 0.8125rem;
+        border-radius: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.875rem;
     }
 }

@@ -86,7 +86,7 @@ export default function TagInput({ action, defaultTags, suggestionUrl }: any) {
                 <input
                     type="text"
                     value={input}
-                    className="tags-input min-w-[180px] flex-1 bg-transparent text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                    className="tags-input min-w-[180px] flex-1 bg-transparent text-slate-900 placeholder:text-slate-500 focus:outline-none"
                     placeholder="Type and press enter"
                     onKeyUp={onKeyUp}
                     onKeyDown={onKeyDown}

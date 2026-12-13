@@ -1,13 +1,15 @@
 'use client'
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {useEffect, useState} from 'react';
 import {useFetcher} from "@/app/hooks/useFetcher";
 import {API_ENDPOINTS} from "@/lib/api";
 import DataLoading from "@/components/state/Loading";
 const ProtectedRoute = ({ children }) => {
     const router = useRouter();
+    const pathname = usePathname();
     const [isAuthenticated, setIsAuthenticated] = useState(null);
     const { data, isLoading } = useFetcher(API_ENDPOINTS.CHECK_AUTH);
+    const { data: currentUser, isLoading: isCurrentUserLoading } = useFetcher(API_ENDPOINTS.CURRENT_USER);
 
     useEffect(() => {
         const checkAuth = () => {
@@ -26,7 +28,13 @@ const ProtectedRoute = ({ children }) => {
         }
     }, [data, isAuthenticated, isLoading, router]);
 
-    if (isLoading || isAuthenticated === null) {
+    useEffect(() => {
+        if (!isCurrentUserLoading && currentUser?.must_change_password && pathname !== '/account') {
+            router.replace('/account');
+        }
+    }, [currentUser, isCurrentUserLoading, pathname, router]);
+
+    if (isLoading || isCurrentUserLoading || isAuthenticated === null || (currentUser?.must_change_password && pathname !== '/account')) {
         return <DataLoading />;
     }
 

@@ -3,7 +3,7 @@ import Card from '@/components/utils/wrappers/Card';
 import Text from '@/components/Text';
 import {AlignLeft, Clock, FileText, Info, MapPin} from 'react-feather';
 import Carousel from '@/components/carousel/Carousel';
-import {getImageUrls, tagColors} from '@/lib/helper';
+import {getProductImageUrls, tagColors} from '@/lib/helper';
 import TagsSection from '@/components/TagsSection';
 import React from 'react';
 import {createMarkup} from "@/components/forms/RichEditor";
@@ -37,7 +37,7 @@ export default function ProductItem({product}) {
             <div className="flex  justify-items-center gap-3">
                 <div id="carousel" className="p-1 rounded  border-gray-100 ">
                     <Carousel
-                        images={getImageUrls(image_urls || [])}
+                        images={getProductImageUrls(image_urls)}
                         style={{
                             height: 400,
                             width: 400,

@@ -20,9 +20,9 @@ const ProductDetailsHeader = ({product, onAddVariant}) => {
   return (
     <EntityHeader title="Product Details" actions={actions}>
       <div className={"flex gap-2"}>
-        {isSupplier ? (
+        {isSupplier && product?.id ? (
           <SupplierShopVariantPicker product={product} currentUser={currentUser}/>
-        ) : (
+        ) : !isSupplier ? (
           <>
             {onAddVariant ? (
               <Button
@@ -47,7 +47,7 @@ const ProductDetailsHeader = ({product, onAddVariant}) => {
             )}
             <SelectProductVariant product={product}/>
           </>
-        )}
+        ) : null}
       </div>
     </EntityHeader>
   );

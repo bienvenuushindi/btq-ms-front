@@ -11,7 +11,7 @@ const DeleteAlert = ({onCancel, onDelete, show, message}) => {
             <div className="relative max-h-full w-[calc(100vw-1.5rem)] max-w-md">
                 <div className="relative rounded-2xl bg-white shadow dark:bg-gray-700">
                     <Button size="small" intent="text" onClick={onCancel}
-                            className="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                            className="absolute top-3 right-2.5 text-gray-500 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
                             data-modal-hide="popup-modal">
                         <svg className="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
                              viewBox="0 0 14 14">
@@ -21,12 +21,12 @@ const DeleteAlert = ({onCancel, onDelete, show, message}) => {
                         <span className="sr-only">Close modal</span>
                     </Button>
                     <div className="p-4 text-center sm:p-6">
-                        <svg className="mx-auto mb-3 h-10 w-10 text-gray-400 dark:text-gray-200 sm:mb-4 sm:h-12 sm:w-12" aria-hidden="true"
+                        <svg className="mx-auto mb-3 h-10 w-10 text-gray-500 dark:text-gray-200 sm:mb-4 sm:h-12 sm:w-12" aria-hidden="true"
                              xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
                             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                                   d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                         </svg>
-                        <h3 className="mb-4 break-words text-sm font-normal text-gray-500 dark:text-gray-400 sm:mb-5 sm:text-lg">{message || "Are you sure you want to remove this?"}</h3>
+                        <h3 className="mb-4 break-words text-sm font-normal text-gray-500 dark:text-gray-500 sm:mb-5 sm:text-lg">{message || "Are you sure you want to remove this?"}</h3>
                         <Button onClick={onDelete} intent="danger" data-modal-hide="popup-modal"
                                 className="mb-2 mr-0 inline-flex w-full items-center justify-center rounded-lg px-4 py-2 text-center text-sm font-medium text-white sm:mb-0 sm:mr-2 sm:w-auto sm:px-5 sm:py-2.5">
                             Yes, I am sure

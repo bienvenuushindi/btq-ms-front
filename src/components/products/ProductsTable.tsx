@@ -1,4 +1,5 @@
 'use client';
+import CategoryChips from '@/components/categories/CategoryChips';
 import {API_ENDPOINTS} from '@/lib/api';
 import {useRouter, useSearchParams} from 'next/navigation';
 import React, {useState} from 'react';
@@ -9,7 +10,7 @@ import EntityTable from '@/components/table/EntityTable';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import {CheckCircle, Edit, Trash2, XCircle} from 'react-feather';
 import FilterCheckbox from '@/components/table/filter/FilterCheckbox';
-import {getImageUrls, updateUrl} from '@/lib/helper';
+import {getProductImageUrls, updateUrl} from '@/lib/helper';
 import {useFetcher} from "@/app/hooks/useFetcher";
 import {useRouteTransition} from '@/components/navigation/RouteTransitionProvider';
 import {deleteItem, send} from '@/lib/api';
@@ -25,16 +26,6 @@ const ProductCreateModal = dynamic(() => import('@/components/products/ProductCr
 const SupplierShopVariantPicker = dynamic(() => import('@/components/products/SupplierShopVariantPicker'), {
     ssr: false,
 });
-
-const flattenCategories = (categories = [], depth = 0) => (
-    categories.flatMap((category) => [
-        {
-            id: category.id,
-            name: `${'-- '.repeat(depth)}${category.name}`,
-        },
-        ...flattenCategories(category.children || [], depth + 1),
-    ])
-);
 
 const formatQuantityType = (quantityType) => (
     quantityType === 'dozen' ? 'Group' : String(quantityType || '').replace('_', ' ')
@@ -59,7 +50,8 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
     }));
     const {data: products = [], meta, links, error, isLoading, mutate} = useFetcher(url)
     const {data: currentUser} = useFetcher(API_ENDPOINTS.CURRENT_USER);
-    const {data: categories = []} = useFetcher(API_ENDPOINTS.CATEGORY_TREE_STRUCTURE);
+    const {data: categories = []} = useFetcher(currentUser?.role?.toString().toLowerCase() === 'supplier' ? API_ENDPOINTS.SHOP_CATEGORIES : API_ENDPOINTS.CATEGORY_CATALOG);
+    const [categoryId, setCategoryId] = useState(initialCategoryId?.toString() || '');
     const currentRole = currentUser?.role?.toString().toLowerCase();
     const isAdmin = currentRole === 'admin';
     const isSupplier = currentRole === 'supplier';
@@ -150,7 +142,7 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
             label: 'Product Name',
             sortable: true,
             dataTransformation: (value: any, row: any) => {
-                const imageSrc = getImageUrls(row.image_urls || [])[0];
+                const imageSrc = getProductImageUrls(row.image_urls)[0];
 
                 return (
                     <div className="flex min-w-0 items-center gap-3">
@@ -159,7 +151,7 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
                             alt={value}
                             width={36}
                             height={36}
-                            className="h-9 w-9 rounded-full border border-slate-200 bg-white object-cover"
+                            className="h-11 w-11 rounded-full border border-slate-200 bg-white object-cover"
                             priority
                         />
                         <span className="truncate font-semibold text-slate-900">{value}</span>
@@ -173,7 +165,7 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
             dataTransformation: (value: any, row: any) => (
                 <div className="space-y-2">
                     {value.length === 0 && (
-                        <span className="text-sm text-slate-400">No variants yet</span>
+                        <span className="text-sm text-slate-500">No variants yet</span>
                     )}
                     {value.map((detail) => (
                         <div
@@ -318,7 +310,6 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
 
 
     const Filters = () => {
-        const categoryOptions = flattenCategories(categories);
 
         const statusFilter = {
             all: null,
@@ -350,22 +341,7 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
                     <h2 className="font-bold text-gray-500">Status</h2>
                     <FilterCheckbox field={field}/>
                 </div>
-                {!categoryFilterLocked ? (
-                    <select
-                        className="rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
-                        onChange={(event) => {
-                            setUrl((prevUrl) => updateUrl(prevUrl, {category_id: event.target.value || null}));
-                        }}
-                        defaultValue={initialCategoryId?.toString() || ''}
-                    >
-                        <option value="">All categories</option>
-                        {categoryOptions.map((category) => (
-                            <option key={category.id} value={category.id}>
-                                {category.name}
-                            </option>
-                        ))}
-                    </select>
-                ) : null}
+
             </div>
         );
     }
@@ -382,6 +358,7 @@ export default function ProductsTable({initialCategoryId = null, categoryFilterL
                 updateList={setUrl}
                 actions={actions}
                 filters={<Filters/>}
+                belowSearch={!categoryFilterLocked && <CategoryChips categories={categories} value={categoryId} onChange={(id) => {setCategoryId(id); setUrl((previous) => updateUrl(previous, {category_id: id, 'page[number]': '1'}));}}/>}
                 metaLabels={{total: 'Groups'}}
             />
             <ProductCreateModal

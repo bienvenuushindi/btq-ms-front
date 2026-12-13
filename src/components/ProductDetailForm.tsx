@@ -21,7 +21,7 @@ const supplierPriceTypes = [
 
 const SectionHeader = ({title, description}: { title: string; description: string }) => (
     <div className="pt-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-blue-600">{title}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">{title}</p>
         <p className="mt-1 max-w-2xl text-sm text-slate-500">{description}</p>
     </div>
 );
@@ -364,7 +364,7 @@ export const ProductDetailForm = ({variant = null, productId, variantId, onSucce
     const innerContent = (
         <div className="mx-auto w-full max-w-5xl">
                 <div className={clsx("mb-4", embedded && "sr-only")}>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.32em]">Product Variants</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.32em]">Product Variants</p>
                     <h2 className="mt-1.5 break-words font-display text-2xl font-bold text-slate-900 sm:mt-2 sm:text-4xl">{content.header}</h2>
                     <p className="mt-2 max-w-2xl text-sm text-slate-500 sm:mt-3 sm:text-base">
                         Set shelf-life, pack quantities, tags, and media for this catalog variant. Supplier prices are managed separately.

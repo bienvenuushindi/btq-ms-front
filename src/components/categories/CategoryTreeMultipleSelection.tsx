@@ -84,7 +84,7 @@ export default function CategoryTreeMultipleSelection({action, initialSelectionI
     return (
         <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-5">
             <div className="mb-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Category Tree</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">Category Tree</p>
                 <h4 className="mt-2 font-display text-2xl font-bold text-slate-900">Select Category</h4>
                 <p className="mt-2 text-sm text-slate-500">Choose the sections where this item should appear.</p>
             </div>

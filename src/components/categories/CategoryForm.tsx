@@ -139,7 +139,7 @@ export default function CategoryForm({category = null, onSaved}: { category?: an
     <ContainerOne>
       <div className="mx-auto w-full max-w-4xl">
         <div className="mb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.32em]">Categories</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.32em]">Categories</p>
           <h2 className="mt-1.5 break-words font-display text-2xl font-bold text-slate-900 sm:mt-2 sm:text-4xl">{content.header}</h2>
           <p className="mt-2 max-w-2xl text-sm text-slate-500 sm:mt-3 sm:text-base">
             Define the category label, add context, and place it correctly in the category tree.

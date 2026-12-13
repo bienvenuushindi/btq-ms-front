@@ -66,7 +66,7 @@ export default function PriceItem({details, supplier, productDetailId, onRefresh
               <h3 className="truncate text-lg font-semibold text-slate-900">{shop_name}</h3>
               <div className="mt-2 space-y-2 text-sm text-slate-500">
                 <div className="flex items-start gap-2">
-                  <MapPin size={15} className="mt-0.5 shrink-0 text-slate-400"/>
+                  <MapPin size={15} className="mt-0.5 shrink-0 text-slate-500"/>
                   <div>
                     <p>{`${country || 'Country'} / ${city || 'City'}`}</p>
                     <p>{address1 || 'Address'}</p>
@@ -74,7 +74,7 @@ export default function PriceItem({details, supplier, productDetailId, onRefresh
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Phone size={15} className="mt-0.5 shrink-0 text-slate-400"/>
+                  <Phone size={15} className="mt-0.5 shrink-0 text-slate-500"/>
                   <div>
                     <p>{tel1 || 'N/A'}</p>
                     {tel2 ? <p>{tel2}</p> : null}
@@ -93,7 +93,7 @@ export default function PriceItem({details, supplier, productDetailId, onRefresh
               type="button"
               intent="secondary"
               size="small"
-              className="flex h-9 w-9 items-center justify-center rounded-xl p-0 text-slate-600 hover:text-slate-900"
+              className="flex h-11 w-11 items-center justify-center rounded-xl p-0 text-slate-600 hover:text-slate-900"
               onClick={() => setIsEditOpen(true)}
               aria-label="Edit supplier pricing"
               title="Edit supplier pricing"
@@ -104,7 +104,7 @@ export default function PriceItem({details, supplier, productDetailId, onRefresh
               type="button"
               intent="none"
               size="small"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 p-0 text-rose-600 hover:bg-rose-50"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-200 p-0 text-rose-600 hover:bg-rose-50"
               onClick={() => setShowDeleteAlert(true)}
               disabled={isDeleting}
               aria-label="Remove supplier from product"

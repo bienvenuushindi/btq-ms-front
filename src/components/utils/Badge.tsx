@@ -9,11 +9,16 @@ type DefaultVariants = {
 export const badgeClasses = cva(
   [
     'inline-flex',
+    'w-fit',
+    'max-w-full',
+    'shrink-0',
     'items-center',
     'justify-center',
+    'whitespace-nowrap',
     'rounded-full',
     'font-semibold',
     'px-2',
+    'leading-none',
   ],
   {
     variants: {
@@ -25,9 +30,9 @@ export const badgeClasses = cva(
         warning: ['bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200'],
       },
       size: {
-        small: 'text-xs',   // Add small size class
-        medium: 'text-sm',  // Add medium size class
-        large: 'text-lg',   // Add large size class
+        small: 'min-h-5 py-1 text-xs',
+        medium: 'min-h-6 py-1.5 text-sm',
+        large: 'min-h-8 px-3 py-2 text-lg',
       },
     },
     defaultVariants: {

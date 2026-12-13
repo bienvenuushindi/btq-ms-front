@@ -48,7 +48,7 @@ export const SidebarContainer = ({title, children}:any) => {
             <span className="sr-only">Close menu</span>
           </Button>
           <h5 id="drawer-label"
-              className=" text-base font-extrabold  dark:text-gray-400 border-l border-1 pl-1">
+              className=" text-base font-extrabold  dark:text-gray-500 border-l border-1 pl-1">
             {title || 'Details'}
           </h5>
         </div>

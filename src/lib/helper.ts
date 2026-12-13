@@ -16,6 +16,16 @@ export const getImageUrls = (urls) => {
     return (urls || []).map((image_path) => image_path);
 };
 
+export const PRODUCT_IMAGE_PLACEHOLDER = '/images/product-placeholder.svg';
+
+export const getProductImageUrls = (urls) => {
+    const images = getImageUrls(urls).filter((imagePath) => (
+        typeof imagePath === 'string' && imagePath.trim().length > 0
+    ));
+
+    return images.length > 0 ? images : [PRODUCT_IMAGE_PLACEHOLDER];
+};
+
 export const isPlaceholderImage = (photo: any) => (
     typeof photo === 'string' && (
         photo.includes('product-placeholder.png') ||

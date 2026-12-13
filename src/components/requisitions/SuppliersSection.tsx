@@ -7,7 +7,7 @@ import Divider from '@/components/utils/Divider';
 export default function SuppliersSection({action, productId, supplierId}){
   return (
     <div className="w-72 px-2 rounded">
-      <SelectSupplier action={action} productId={productId} supplierId={supplierId}/>
+      <SelectSupplier action={action} productId={productId} supplierId={supplierId} onlySelling/>
       <Divider/>
       <PreviousSuppliers action={action} productId={productId} supplierId={supplierId}/>
     </div>

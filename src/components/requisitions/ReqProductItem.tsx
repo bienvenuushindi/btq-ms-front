@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import Badge from '@/components/utils/Badge';
 import {SidebarContext} from '@/components/sections/sidebar/SidebarContainer';
 import {RequisitionContext} from '@/components/requisitions/RequisitionContext';
-import {isPurchasedStatus} from '@/lib/helper';
+import {getProductImageUrls, isPurchasedStatus} from '@/lib/helper';
 
 const formatCurrencyValue = (value) => {
   const numericValue = Number(value);
@@ -62,7 +62,7 @@ const Title = ({row, isArchived, purchased}) => {
   return (
     <div className="flex min-w-0 items-start gap-3">
       <Image
-        src={row.image_urls[0]}
+        src={getProductImageUrls(row.image_urls)[0]}
         alt={row.name}
         className="rounded-xl border border-slate-200 bg-slate-50 object-cover"
         width={56}
@@ -84,7 +84,7 @@ const Title = ({row, isArchived, purchased}) => {
                 {row.quantity} {row.quantity_type || 'units'}
               </Badge>
             ) : null}
-            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600">
+            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-600">
               <Eye size={12}/>
               {isArchived ? 'View details' : 'Open details'}
             </span>

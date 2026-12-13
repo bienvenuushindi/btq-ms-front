@@ -60,7 +60,7 @@ const highlights = [
   },
 ];
 
-const initial = { email: '', password: '', name: '', phone_number: '', role_id: 1 };
+const initial = { email: '', password: '', name: '', phone_number: '' };
 
 export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
   const [formState, setFormState] = useState({ ...initial });
@@ -88,7 +88,6 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
             ? {
                 name: String(formData.get('name') || ''),
                 phone_number: String(formData.get('phone_number') || ''),
-                role_id: formState.role_id,
               }
             : {}),
         },
@@ -114,7 +113,7 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
         setIsSubmitting(false);
       }
     },
-    [formState.role_id, mode, router, startTransition]
+    [mode, router, startTransition]
   );
 
   const content = mode === 'register' ? registerContent : signinContent;
@@ -203,15 +202,15 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
           <CardHeader className="border-b border-slate-200/80 px-6 pb-6 pt-7 sm:px-8">
             <div className="flex items-center gap-3 lg:hidden">
               <div className="flex h-11 w-11 items-center justify-center rounded-[20px] bg-primary text-white shadow-[0_12px_24px_rgba(255,122,53,0.28)]">
-                <Image src={BRAND_LOGO} alt={BRAND_NAME} width={36} height={36} className="h-9 w-9 rounded-[16px] object-cover" />
+                <Image src={BRAND_LOGO} alt={BRAND_NAME} width={36} height={36} className="h-11 w-11 rounded-[16px] object-cover" />
               </div>
               <div>
                 <p className="font-display text-2xl font-bold text-slate-900">{BRAND_NAME}</p>
-                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{BRAND_ADMIN_LABEL}</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-500">{BRAND_ADMIN_LABEL}</p>
               </div>
             </div>
             <div className="mt-5 lg:mt-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">{content.eyebrow}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">{content.eyebrow}</p>
               <CardTitle className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-[2.2rem]">
                 {content.header}
               </CardTitle>
@@ -247,7 +246,7 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
                       autoComplete="name"
                       placeholder="John Doe"
                       value={formState.name}
-                      className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-primary focus-visible:ring-primary/20"
+                      className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-500 focus-visible:border-primary focus-visible:ring-primary/20"
                       onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
                     />
                   </div>
@@ -264,7 +263,7 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
                       autoComplete="tel"
                       placeholder="+243 000 000 000"
                       value={formState.phone_number}
-                      className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-primary focus-visible:ring-primary/20"
+                      className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-500 focus-visible:border-primary focus-visible:ring-primary/20"
                       onChange={(e) => setFormState((s) => ({ ...s, phone_number: e.target.value }))}
                     />
                   </div>
@@ -283,7 +282,7 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
                   autoComplete="email"
                   placeholder="name@company.com"
                   value={formState.email}
-                  className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-primary focus-visible:ring-primary/20"
+                  className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-500 focus-visible:border-primary focus-visible:ring-primary/20"
                   onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
                 />
               </div>
@@ -300,7 +299,7 @@ export default function AuthForm({ mode }: { mode: 'register' | 'signin' }) {
                   autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
                   placeholder="Enter your password"
                   value={formState.password}
-                  className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-primary focus-visible:ring-primary/20"
+                  className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 text-slate-900 placeholder:text-slate-500 focus-visible:border-primary focus-visible:ring-primary/20"
                   onChange={(e) => setFormState((s) => ({ ...s, password: e.target.value }))}
                 />
               </div>

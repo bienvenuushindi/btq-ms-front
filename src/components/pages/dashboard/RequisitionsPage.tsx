@@ -15,6 +15,7 @@ import {useRouteTransition} from '@/components/navigation/RouteTransitionProvide
 import FilterCheckbox from '@/components/table/filter/FilterCheckbox';
 import {updateUrl} from '@/lib/helper';
 import NotFound from '@/components/state/NotFound';
+import {Eye} from 'react-feather';
 
 export default function RequisitionsPage() {
   const searchParams = useSearchParams();
@@ -28,35 +29,58 @@ export default function RequisitionsPage() {
     {
       key: 'date',
       label: 'Date',
-      type: 'text'
+      type: 'text',
+      headClassName: 'w-[15%]'
     },
     {
       key: 'total_price',
       label: 'Total Purchased So Far',
       type: 'text',
-      appendTransformation: (val1: any, val2: any) => (isNaN(val1) ? val1 : `${val1} ${val2.price_currency}`)
+      align: 'right',
+      headClassName: 'w-[25%]',
+      cellClassName: 'text-right tabular-nums',
+      appendTransformation: (value: any, row: any) => {
+        const amount = Number(value);
+        if (!Number.isFinite(amount)) return value;
+        const formatted = new Intl.NumberFormat(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(amount);
+        return `${formatted} ${String(row.price_currency || '').toUpperCase()}`.trim();
+      }
     },
     {
       key: 'count_products',
       label: 'Items',
-      type: 'text'
+      type: 'text',
+      align: 'right',
+      headClassName: 'w-[12%]',
+      cellClassName: 'text-right tabular-nums'
     },
     {
       key: 'count_products_bought',
       label: 'Items Purchased',
-      type: 'text'
+      type: 'text',
+      align: 'right',
+      headClassName: 'w-[14%]',
+      cellClassName: 'text-right tabular-nums'
     },
     {
       key: 'archived',
       label: 'Archived',
       type: 'text',
+      headClassName: 'w-[16%]',
       dataTransformation: (value: boolean) =>
-        value ? <Badge variant="secondary">Archived</Badge> : <Badge variant="success">No</Badge>
+        value ? <Badge variant="secondary">Archived</Badge> : <Badge variant="success">Active</Badge>
     },
     {
       key: 'Show',
       type: 'button',
-      label: 'Show',
+      label: <Eye size={15} aria-hidden="true" />,
+      ariaLabel: 'View requisition',
+      variant: 'ghost',
+      className: 'w-8 bg-transparent px-0 text-blue-600 shadow-none hover:bg-blue-50 hover:text-blue-700',
+      headClassName: 'w-[10%]',
       action: async (row: any) => {
         startNavigation('Opening requisition details...');
         await router.push(`/requisitions/${row.id}`);
@@ -88,8 +112,8 @@ export default function RequisitionsPage() {
     };
 
     return (
-      <div className="flex space-x-2">
-        <h2 className="font-bold text-gray-500">Archive</h2>
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
+        <h2 className="shrink-0 text-sm font-semibold text-slate-500">Status</h2>
         <FilterCheckbox field={field}/>
       </div>
     );
@@ -119,6 +143,8 @@ export default function RequisitionsPage() {
               columns={columns}
               entities="requisitions"
               filters={<Filters/>}
+              unified
+              metaLabels={{total: 'Results'}}
             />
           </ErrorBoundary>
         </ContainerOne>

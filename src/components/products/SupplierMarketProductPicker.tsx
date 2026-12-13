@@ -1,6 +1,8 @@
 'use client';
 
-import React, {useState} from 'react';
+import CategoryChips from '@/components/categories/CategoryChips';
+import Paginate from '@/components/table/Paginate';
+import React, {useCallback, useState} from 'react';
 import {CheckCircle, Layers, Minus, Package, PlusCircle} from 'react-feather';
 import Button from '@/components/utils/Button';
 import Badge from '@/components/utils/Badge';
@@ -15,6 +17,7 @@ import {API_ENDPOINTS, send} from '@/lib/api';
 import {updateUrl} from '@/lib/helper';
 import toastShow from '@/components/toast/toast-selector';
 import {revalidateCache} from '@/lib/cache';
+import PackSizePricingCards from '@/components/products/PackSizePricingCards';
 
 const quantityTypes = [
   {code: 'unit', label: 'Unit'},
@@ -40,8 +43,8 @@ const mergeDetail = (product, detail) => ({
   name: detail.name || [product.name, detail.size].filter(Boolean).join(' - '),
 });
 
-function MarketSearchResults({url, selectedItems, setSelectedItems}) {
-  const {data: products = [], error, isLoading} = useFetcher(url);
+function MarketSearchResults({url, setUrl, selectedItems, setSelectedItems}) {
+  const {data: products = [], meta, links, error, isLoading} = useFetcher(url);
   const selectedIds = selectedItems.map((item) => item.id);
 
   const toggleItem = (product, detail, checked) => {
@@ -86,7 +89,7 @@ function MarketSearchResults({url, selectedItems, setSelectedItems}) {
         >
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
                 <span>Result {index + 1}</span>
                 <span className="text-slate-300">-</span>
                 <span>{getProductDetails(product).length} variant{getProductDetails(product).length === 1 ? '' : 's'}</span>
@@ -125,7 +128,7 @@ function MarketSearchResults({url, selectedItems, setSelectedItems}) {
                         </p>
                         <Badge variant="success" size="small">Approved</Badge>
                         {isSelected ? (
-                          <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700">
+                          <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700">
                             Selected
                           </span>
                         ) : null}
@@ -139,6 +142,7 @@ function MarketSearchResults({url, selectedItems, setSelectedItems}) {
           </ul>
         </div>
       ))}
+      {meta && links && <Paginate meta={meta} links={links} setUrl={setUrl}/>}
     </div>
   );
 }
@@ -207,45 +211,24 @@ function PricingModal({
                     </select>
                   </div>
 
-                  <div className="mt-4 grid gap-2 md:grid-cols-3">
-                    {quantityTypes.map((quantityType) => {
-                      const isActive = Boolean(state.activeQuantityTypes?.[quantityType.code]);
-                      return (
-                        <div key={quantityType.code} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                            <input
-                              type="checkbox"
-                              checked={isActive}
-                              onChange={(event) => updateItem(item.id, (prev) => ({
-                                ...prev,
-                                activeQuantityTypes: {
-                                  ...prev.activeQuantityTypes,
-                                  [quantityType.code]: event.target.checked,
-                                },
-                              }))}
-                            />
-                            {quantityType.label}
-                          </label>
-                          {isActive ? (
-                            <input
-                              type="number"
-                              min="0"
-                              step="0.01"
-                              className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
-                              placeholder={`${quantityType.label} price`}
-                              value={state.prices?.[quantityType.code] || ''}
-                              onChange={(event) => updateItem(item.id, (prev) => ({
-                                ...prev,
-                                prices: {
-                                  ...prev.prices,
-                                  [quantityType.code]: event.target.value,
-                                },
-                              }))}
-                            />
-                          ) : null}
-                        </div>
-                      );
-                    })}
+                  <div className="mt-4">
+                    <p className="mb-1 text-sm font-semibold text-slate-900">Prices by pack size</p>
+                    <p className="mb-3 text-xs text-slate-500">Enable only the sizes available in your shop.</p>
+                    <PackSizePricingCards
+                      currency={state.currency || defaultCurrency}
+                      activeTypes={state.activeQuantityTypes}
+                      prices={state.prices}
+                      idPrefix={`market-variant-${item.id}`}
+                      onToggle={(code) => updateItem(item.id, (prev) => ({
+                        ...prev,
+                        activeQuantityTypes: {...prev.activeQuantityTypes, [code]: !prev.activeQuantityTypes?.[code]},
+                        prices: prev.activeQuantityTypes?.[code] ? {...prev.prices, [code]: ''} : prev.prices,
+                      }))}
+                      onPriceChange={(code, price) => updateItem(item.id, (prev) => ({
+                        ...prev,
+                        prices: {...prev.prices, [code]: price},
+                      }))}
+                    />
                   </div>
                 </div>
               );
@@ -268,22 +251,26 @@ function PricingModal({
   );
 }
 
-export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = null}) {
+export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = null, categoryId = null, inline = false}) {
   const {data: currentUser} = useFetcher(API_ENDPOINTS.CURRENT_USER);
   const defaultCurrency = currentUser?.default_currency || 'usd';
-  const [searchUrl, setSearchUrl] = useState<string | null>(null);
+  const {data: categories = []} = useFetcher(API_ENDPOINTS.SHOP_CATEGORIES);
+  const [filterCategory, setFilterCategory] = useState(categoryId?.toString() || '');
+  const [searchUrl, setSearchUrl] = useState(() => updateUrl(API_ENDPOINTS.PRODUCT_MARKET, {category_id: categoryId?.toString() || null, shop_categories: 'true'}));
   const [selectedItems, setSelectedItems] = useState([]);
   const [priceState, setPriceState] = useState<PriceStateMap>({});
   const [pricingModalOpen, setPricingModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const updateParams = (newFilters) => {
-    const query = newFilters?.q?.trim?.() || '';
-    setSearchUrl(query ? updateUrl(API_ENDPOINTS.SEARCH_PRODUCT_MARKET, {q: query}) : null);
-  };
+  const updateParams = useCallback((newFilters) => {
+    setSearchUrl((previous) => updateUrl(previous, {...newFilters, 'page[number]': '1'}));
+  }, []);
+  const SelectionContainer = inline ? InlineContainer : ModalContainer;
+  const SelectionContent = inline ? InlineContainer : ModalContent;
 
   const resetState = () => {
-    setSearchUrl(null);
+    setSearchUrl(updateUrl(API_ENDPOINTS.PRODUCT_MARKET, {category_id: categoryId?.toString() || null, shop_categories: 'true'}));
+    setFilterCategory(categoryId?.toString() || '');
     setSelectedItems([]);
     setPriceState({});
     setPricingModalOpen(false);
@@ -328,7 +315,7 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
 
     try {
       await send('/supplier_product_details/bulk', formData);
-      await revalidateCache({prefixes: [API_ENDPOINTS.PRODUCTS, API_ENDPOINTS.PRODUCT_MARKET, API_ENDPOINTS.SEARCH_PRODUCT_MARKET, API_ENDPOINTS.PRODUCT_STATS]});
+      await revalidateCache({prefixes: [API_ENDPOINTS.PRODUCTS, API_ENDPOINTS.PRODUCT_MARKET, API_ENDPOINTS.SEARCH_PRODUCT_MARKET, API_ENDPOINTS.PRODUCT_STATS, API_ENDPOINTS.CATEGORY_CATALOG, API_ENDPOINTS.SHOP_CATEGORIES, API_ENDPOINTS.CATEGORIES]});
       toastShow('success', 'Market variants added to your shop');
       if (onSaved) {
         await Promise.resolve(onSaved());
@@ -344,22 +331,28 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
 
   return (
     <>
-      <ModalContainer isOpen={isOpen && !pricingModalOpen} onRequestClose={closeSelectionModal}>
-        <ModalContent>
-          <ModalHeader closeModal={closeSelectionModal} title="Add From Market"/>
+      <SelectionContainer isOpen={isOpen && !pricingModalOpen} onRequestClose={closeSelectionModal}>
+        <SelectionContent>
+          {!inline && <ModalHeader closeModal={closeSelectionModal} title="Add From Market"/>}
           <ModalBody>
             <div className="space-y-4">
               <div className="rounded-[24px] border border-slate-200 bg-white p-4 shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
                 <SearchBar onSearch={updateParams}/>
+                {!categoryId && <CategoryChips categories={categories} value={filterCategory} onChange={(id) => {setFilterCategory(id); updateParams({category_id: id});}}/>}
+                {!categories.length && <p className="mt-3 text-sm text-slate-500">Select shop categories on the Categories page to browse the market.</p>}
                 <div className="mt-4">
                   {searchUrl ? (
                     <MarketSearchResults
                       url={searchUrl}
+                      setUrl={setSearchUrl}
                       selectedItems={selectedItems}
                       setSelectedItems={setSelectedItems}
                     />
                   ) : (
-                    <span className="text-sm text-slate-500">Search market products by name, then select the variants you want to add to your shop.</span>
+                    <span className="text-sm text-slate-500">
+                      Search market products by name, then select the variants you want to add to your shop.
+                      {categoryId ? ' Results are limited to the current category.' : ''}
+                    </span>
                   )}
                 </div>
               </div>
@@ -376,7 +369,7 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-sm font-medium text-slate-700">{item.name}</span>
-                            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
                               <CheckCircle size={12}/>
                               Ready
                             </span>
@@ -385,7 +378,7 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
                         <button
                           type="button"
                           onClick={() => removeSelectedItem(item.id)}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
                           aria-label={`Remove ${item.name}`}
                           title={`Remove ${item.name}`}
                         >
@@ -398,7 +391,7 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
               ) : null}
             </div>
           </ModalBody>
-          <ModalFooter closeModal={closeSelectionModal}>
+          <ModalFooter closeModal={inline ? null : closeSelectionModal}>
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 onClick={saveSelection}
@@ -427,8 +420,8 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
               </Button>
             </div>
           </ModalFooter>
-        </ModalContent>
-      </ModalContainer>
+        </SelectionContent>
+      </SelectionContainer>
 
       <PricingModal
         isOpen={pricingModalOpen}
@@ -443,3 +436,5 @@ export default function SupplierMarketProductPicker({isOpen, onClose, onSaved = 
     </>
   );
 }
+
+function InlineContainer({children}: {children?: React.ReactNode; isOpen?: boolean; onRequestClose?: () => void}) { return <div className="w-full min-w-0">{children}</div>; }

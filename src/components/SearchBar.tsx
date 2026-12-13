@@ -19,9 +19,9 @@ export function SearchBar({onSearch, containerClassName}: {onSearch: any, contai
 
   return (
     <div className={containerClassName || 'w-full'}>
-      <div className="group relative overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_8px_22px_rgba(15,23,42,0.05)] transition focus-within:border-slate-400 focus-within:shadow-[0_14px_32px_rgba(15,23,42,0.08)] sm:rounded-[22px]">
+      <div className="group relative min-h-11 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-[0_6px_16px_rgba(15,23,42,0.04)] transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition group-focus-within:bg-orange-50 group-focus-within:text-primary sm:h-8 sm:w-8">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition group-focus-within:bg-orange-50 group-focus-within:text-primary">
             <Search size={15}/>
           </span>
         </div>
@@ -29,7 +29,7 @@ export function SearchBar({onSearch, containerClassName}: {onSearch: any, contai
           type="text"
           placeholder="Search products, suppliers, requisitions..."
           className={clsx(
-            'w-full border-0 bg-transparent py-2.5 pl-12 pr-10 text-[13px] text-slate-700 placeholder:text-slate-400 sm:py-3 sm:pl-14 sm:pr-12 sm:text-sm',
+            'min-h-11 w-full border-0 bg-transparent py-2.5 pl-12 pr-11 text-sm text-slate-800 placeholder:text-slate-500',
             'focus:bg-white focus:outline-none focus:ring-0'
           )}
           name="query"
@@ -43,13 +43,13 @@ export function SearchBar({onSearch, containerClassName}: {onSearch: any, contai
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 sm:h-8 sm:w-8"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
               aria-label="Clear search"
             >
               <X size={15}/>
             </button>
           ) : (
-            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-300 sm:text-[11px] sm:tracking-[0.12em]">Find</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Find</span>
           )}
         </div>
       </div>

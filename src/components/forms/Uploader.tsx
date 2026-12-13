@@ -8,7 +8,7 @@ export default function Uploader(){
         <div className="relative border-dashed border-2 border-gray-300 rounded-lg p-6 cursor-pointer">
           <input type="file" id="file-input" className="absolute top-0 left-0 w-full h-full opacity-0"/>
           <div className="text-center">
-            <svg className="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+            <svg className="mx-auto h-12 w-12 text-gray-500" xmlns="http://www.w3.org/2000/svg"
                  viewBox="0 0 20 20" fill="currentColor">
               <path d="M9 11a2 2 0 114 0 2 2 0 01-4 0z"/>
               <path fill-rule="evenodd"

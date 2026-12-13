@@ -9,7 +9,7 @@ const RequisitionDetailsCard = ({ label, icon, value }) => {
                 {icon && React.cloneElement(icon, { size: 20, color: tagColors.primary, className: 'shrink-0' })}
 
                 <div className="flex min-w-0 flex-col">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">{label}</span>
+                    <span className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">{label}</span>
                     <span className="break-words text-xs font-bold text-slate-900 md:text-sm">{value}</span>
                 </div>
             </div>

@@ -254,7 +254,7 @@ export const ProductForm = ({product, productId, onSuccess, embedded = false}: {
         <div className="w-full mx-auto">
                 <div className="mx-auto max-w-7xl">
                     <div className={clsx("mb-4", embedded && "sr-only")}>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.32em]">Products</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.32em]">Products</p>
                         <h2 className="mt-1.5 break-words font-display text-2xl font-bold text-slate-900 sm:mt-2 sm:text-4xl">{content.header}</h2>
                         <p className="mt-2 max-w-2xl text-sm text-slate-500 sm:mt-3 sm:text-base">
                             Build a complete product profile with clear copy, category mapping, reusable tags, and imagery.

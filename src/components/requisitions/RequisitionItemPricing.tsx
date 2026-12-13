@@ -321,7 +321,7 @@ export default function RequisitionItemPricing({productDetails}) {
       <Card className={'flex flex-col gap-4 rounded-[22px] border border-slate-200/90 bg-white p-4'}>
         <div className="flex items-center justify-between rounded-[18px] border border-slate-200 bg-slate-50 px-4 py-3">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">Requisition item</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Requisition item</p>
             <p className="mt-1 text-sm font-semibold text-slate-900">Archived requisition</p>
           </div>
           <Badge variant="secondary" size="small">View only</Badge>
@@ -398,7 +398,7 @@ function SupplierCurrencyMismatchModal({blockedSupplier, closeModal}) {
 function ReadOnlyField({label, value, className = ''}) {
   return (
     <div className={clsx('rounded-[16px] border border-slate-200 bg-slate-50 px-3 py-2.5', className)}>
-      <p className="text-[11px] uppercase tracking-[0.12em] text-slate-400">{label}</p>
+      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-medium text-slate-900">{value}</p>
     </div>
   );

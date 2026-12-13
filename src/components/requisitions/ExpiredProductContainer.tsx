@@ -9,7 +9,7 @@ import {useRouter} from 'next/navigation';
 import {API_ENDPOINTS, API_URL} from '@/lib/api';
 import {useRouteTransition} from '@/components/navigation/RouteTransitionProvider';
 import CustomPopover from '@/components/popover/CustomPopover';
-import {getImageUrls} from '@/lib/helper';
+import {getProductImageUrls} from '@/lib/helper';
 import Badge from '@/components/utils/Badge';
 import EntityTable from '@/components/table/EntityTable';
 
@@ -33,7 +33,7 @@ const buildProductLabel = (item: any) => {
 const ProductImage = ({src, alt}: {src?: string; alt: string}) => {
   if (!src) {
     return (
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-100 text-slate-400 sm:h-[74px] sm:w-[74px] sm:rounded-[20px]">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-100 text-slate-500 sm:h-[74px] sm:w-[74px] sm:rounded-[20px]">
         <Package size={20}/>
       </div>
     );
@@ -110,7 +110,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
       key: 'image_urls',
       type: 'picture',
       label: '',
-      dataTransformation: (value: any) => getImageUrls(value || [])[0],
+      dataTransformation: (value: any) => getProductImageUrls(value)[0],
     },
     {
       key: 'size',
@@ -126,7 +126,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
         <Badge
           size="small"
           variant={type === 'expired' ? 'danger' : 'warning'}
-          className="px-2.5 py-1 text-[11px] normal-case tracking-normal"
+          className="px-2.5 py-1 text-xs normal-case tracking-normal"
         >
           {formatExpiryDate(value)}
         </Badge>
@@ -139,7 +139,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
       <Card className="flex min-w-0 flex-col rounded-2xl border-slate-200/80 bg-white p-3 shadow-sm sm:rounded-[30px] sm:p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.28em]">Shelf Life</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.28em]">Shelf Life</p>
             <h3 className="mt-1 font-display text-lg font-bold text-slate-900 sm:text-[1.45rem]">{title}</h3>
           </div>
           <span
@@ -175,7 +175,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
     <Card className="flex min-h-0 min-w-0 flex-col rounded-2xl border-slate-200/80 bg-white p-2.5 shadow-sm sm:min-h-[420px] sm:rounded-[30px] sm:p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:text-xs sm:tracking-[0.28em]">Shelf Life</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-xs sm:tracking-[0.28em]">Shelf Life</p>
           <h3 className="mt-1 font-display text-lg font-bold text-slate-900 sm:text-[1.45rem]">{title}</h3>
         </div>
         <span
@@ -193,7 +193,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
       <div className="mt-3 min-w-0 rounded-2xl border border-slate-200 bg-slate-50/85 p-2 sm:rounded-[28px] sm:p-3">
         <div className="mb-3 flex flex-col gap-1 px-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <p className="text-sm font-semibold text-slate-700">{title}</p>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-500">
             {limit ? `Showing up to ${limit}` : `${expiredProducts.length} item${expiredProducts.length === 1 ? '' : 's'}`}
           </span>
         </div>
@@ -207,7 +207,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
             </div>
           ) : (
             expiredProducts.map((item) => {
-              const imageSrc = getImageUrls(item.image_urls || [])[0];
+              const imageSrc = getProductImageUrls(item.image_urls)[0];
               const productLabel = buildProductLabel(item);
 
               return (
@@ -223,7 +223,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
                       <Badge
                         size="small"
                         variant={type === 'expired' ? 'danger' : 'warning'}
-                        className="max-w-full whitespace-normal px-2 py-0.5 text-[10px] normal-case tracking-normal sm:px-2.5 sm:py-1 sm:text-[11px]"
+                        className="max-w-full whitespace-normal px-2 py-0.5 text-xs normal-case tracking-normal sm:px-2.5 sm:py-1 sm:text-xs"
                       >
                         {type === 'expired' ? 'Expired on' : 'Expires on'} {formatExpiryDate(item.expired_date)}
                       </Badge>
@@ -240,7 +240,7 @@ export default function ExpiredProductContainer({title, type, limit}: {title: an
                     >
                       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_34px_rgba(15,23,42,0.12)]">
                         <div className="grid gap-1 p-2">
-                          <span className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Actions</span>
+                          <span className="px-2 pt-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Actions</span>
                           {actions.map((action) => (
                             <Button
                               key={`${item.id}-${action.label}`}

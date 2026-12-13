@@ -36,7 +36,7 @@ const AppBar = (props) => {
         >
           <div className="grid h-14 grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-center gap-2 px-4 lg:flex lg:h-auto lg:justify-between lg:gap-3 lg:px-7 lg:py-4">
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-              <button onClick={onNavOpen} className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 transition hover:bg-slate-50 lg:hidden">
+              <button onClick={onNavOpen} className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-900 transition hover:bg-slate-50 lg:hidden">
                 <Menu className="h-4 w-4" />
               </button>
               <button
@@ -53,7 +53,7 @@ const AppBar = (props) => {
             <p className="min-w-0 truncate text-center text-[13px] font-bold leading-none text-slate-950 lg:hidden">{titles.mobile}</p>
             <div className="hidden flex-1 px-8 lg:block" />
             <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:gap-3">
-              <button className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 transition hover:bg-slate-50 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-slate-50 lg:p-2 lg:text-amber-500 lg:shadow-sm lg:hover:bg-amber-50">
+              <button className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-900 transition hover:bg-slate-50 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-slate-50 lg:p-2 lg:text-amber-500 lg:shadow-sm lg:hover:bg-amber-50">
                 <Bell className="h-4 w-4 lg:h-5 lg:w-5" />
               </button>
               <button className="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2.5 text-slate-500 shadow-sm transition hover:bg-slate-100 lg:block">

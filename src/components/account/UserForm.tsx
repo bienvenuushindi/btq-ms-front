@@ -30,6 +30,8 @@ const buildInitialState = (user: any) => {
     tel2: address?.tel2 || '',
     address1: address?.address1 || '',
     address2: address?.address2 || '',
+    password: '',
+    password_confirmation: '',
   };
 };
 
@@ -101,6 +103,28 @@ export default function UserForm({user}: {user: any}) {
           type: 'email',
           input_type: 'text',
           action: (e) => setFormState((s) => ({...s, email: e.target.value})),
+        },
+      ],
+      [
+        {
+          label: 'New Password',
+          required: Boolean(user?.must_change_password),
+          placeholder: user?.must_change_password ? 'Choose a new password' : 'Leave blank to keep current password',
+          value: formState.password,
+          name: 'password',
+          type: 'password',
+          input_type: 'text',
+          action: (e) => setFormState((s) => ({...s, password: e.target.value})),
+        },
+        {
+          label: 'Confirm Password',
+          required: Boolean(user?.must_change_password || formState.password),
+          placeholder: 'Repeat the new password',
+          value: formState.password_confirmation,
+          name: 'password_confirmation',
+          type: 'password',
+          input_type: 'text',
+          action: (e) => setFormState((s) => ({...s, password_confirmation: e.target.value})),
         },
       ],
       [
@@ -190,7 +214,7 @@ export default function UserForm({user}: {user: any}) {
         component: (
           <div className="rounded-[20px] border border-slate-200 bg-slate-50 p-4 sm:rounded-[24px] sm:p-5">
             <div className="mb-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Profile Media</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">Profile Media</p>
               <h4 className="mt-2 font-display text-xl font-bold text-slate-900 sm:text-2xl">Photo</h4>
               <p className="mt-2 text-sm text-slate-500">Keep a recognizable profile image for the account.</p>
             </div>
@@ -207,10 +231,12 @@ export default function UserForm({user}: {user: any}) {
     <ContainerOne>
       <div className="mx-auto w-full max-w-7xl">
         <div className="mb-4 px-1 sm:px-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-slate-400">Account</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-slate-500">Account</p>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-4xl">Profile</h2>
           <p className="mt-3 max-w-2xl text-sm text-slate-500 sm:text-base">
-            Keep personal details, contact information, and profile media aligned with the rest of the dashboard experience.
+            {user?.must_change_password
+              ? 'Choose a new password before continuing to the dashboard.'
+              : 'Keep personal details, contact information, password, and profile media up to date.'}
           </p>
         </div>
         <Form handleSubmit={handleSubmit} fields={fields}/>

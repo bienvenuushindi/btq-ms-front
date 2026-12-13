@@ -31,13 +31,13 @@ function DashboardMetricCard({ icon, label, value, detail, tone = 'slate', href,
     <Card className={`rounded-xl border border-slate-200/80 shadow-[0_7px_16px_rgba(15,23,42,0.04)] sm:rounded-[18px] sm:border-slate-200/90 ${toneClasses[tone]}`}>
       <CardContent className="flex h-full min-h-[86px] flex-col gap-1.5 p-3 sm:min-h-0 sm:gap-2 sm:p-4">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
-          <span className="text-[10px] font-semibold leading-snug text-slate-600 sm:text-xs">{label}</span>
+          <span className="text-xs font-semibold leading-snug text-slate-600 sm:text-xs">{label}</span>
           <span className="hidden shrink-0 rounded-full bg-white/80 p-1.5 text-slate-600 ring-1 ring-inset ring-slate-200/80 sm:inline-flex">
             {icon}
           </span>
         </div>
         <div className="font-display text-xl font-bold leading-tight sm:text-[1.35rem] md:text-[1.6rem]">{value}</div>
-        <div className="line-clamp-2 min-h-0 text-[10px] leading-4 text-slate-500 sm:min-h-[2.5rem] sm:text-xs sm:leading-5">{detail}</div>
+        <div className="line-clamp-2 min-h-0 text-xs leading-4 text-slate-500 sm:min-h-[2.5rem] sm:text-xs sm:leading-5">{detail}</div>
         {hasAction ? (
           <div className="hidden pt-0.5 sm:block">
             <TransitionLink

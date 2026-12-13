@@ -71,7 +71,7 @@ const RequisitionModal = ({
                                         <button
                                             type="button"
                                             onClick={() => removePendingItem(item.id)}
-                                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
+                                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700 transition hover:border-amber-300 hover:bg-amber-100"
                                             aria-label={`Remove ${item.name}`}
                                             title={`Remove ${item.name}`}
                                         >

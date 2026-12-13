@@ -1,7 +1,8 @@
 'use client'
 
+import ShopCategories from './ShopCategories';
 import React, {useState} from "react";
-import {API_ENDPOINTS} from "@/lib/api";
+import {API_ENDPOINTS, deleteItem} from "@/lib/api";
 import {useFetcher} from "@/app/hooks/useFetcher";
 import {Edit, Trash2} from "react-feather";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -13,6 +14,8 @@ import EntityTable from "@/components/table/EntityTable";
 import StatusIndicator from '@/components/utils/StatusIndicator';
 import CreateCategory from '@/components/categories/CreateCategory';
 import TransitionLink from '@/components/navigation/TransitionLink';
+import DeleteAlert from '@/components/DeleteAlert';
+import toastShow from '@/components/toast/toast-selector';
 
 const categoryProductsHref = (categoryId: any) => `/categories/${categoryId}/products`;
 const metricValue = (value: any) => value ?? 0;
@@ -20,6 +23,22 @@ const metricValue = (value: any) => value ?? 0;
 export default function CategoriesTable(){
     const [url, setUrl] = useState(API_ENDPOINTS.CATEGORIES);
     const {data: categories = [], meta, links, error, isLoading, mutate} = useFetcher(url);
+    const {data: currentUser} = useFetcher(API_ENDPOINTS.CURRENT_USER);
+    const isAdmin = currentUser?.role?.toString().toLowerCase() === 'admin';
+    const [categoryToDelete, setCategoryToDelete] = useState<any>(null);
+
+    const deleteCategory = async () => {
+        if (!categoryToDelete) return;
+        try {
+            await deleteItem(`/categories/${categoryToDelete.id}`);
+            await mutate();
+            toastShow('success', 'Category deleted successfully');
+        } catch (error) {
+            toastShow('error', error instanceof Error ? error.message : 'Could not delete category');
+        } finally {
+            setCategoryToDelete(null);
+        }
+    };
     const categoryColumns = [
         {
             key: 'name',
@@ -79,10 +98,11 @@ export default function CategoriesTable(){
                 <Trash2 size={15} color="#EF4444FF"/>
             ),
             onClick: (row: any) => {
-                console.log(`Delete clicked for row ${row.id}`);
+                setCategoryToDelete(row);
             },
         },
     ];
+    if (currentUser?.role?.toString().toLowerCase() === 'supplier') return <ProtectedRoute><Container><ContainerOne><ShopCategories/></ContainerOne></Container></ProtectedRoute>;
     return (
         <ProtectedRoute>
             <Container>
@@ -96,10 +116,16 @@ export default function CategoriesTable(){
                             data={categories}
                             updateList={setUrl}
                             columns={categoryColumns}
-                            actions={actions}
+                            actions={isAdmin ? actions : null}
                         />
                     </ErrorBoundary>
                 </ContainerOne>
+                <DeleteAlert
+                    onCancel={() => setCategoryToDelete(null)}
+                    onDelete={deleteCategory}
+                    show={Boolean(categoryToDelete)}
+                    message={`Delete ${categoryToDelete?.name || 'this category'}?`}
+                />
             </Container>
         </ProtectedRoute>
     );

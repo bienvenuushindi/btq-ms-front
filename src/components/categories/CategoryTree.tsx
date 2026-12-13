@@ -68,7 +68,7 @@ export default function CategoryTree({action}) {
     return (
         <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-5">
             <div className="mb-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Parent Category</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">Parent Category</p>
                 <h4 className="mt-2 font-display text-2xl font-bold text-slate-900">Select Category</h4>
                 <p className="mt-2 text-sm text-slate-500">Pick the parent category for this new category.</p>
             </div>

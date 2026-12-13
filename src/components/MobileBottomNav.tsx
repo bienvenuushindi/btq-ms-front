@@ -4,6 +4,8 @@ import clsx from 'clsx';
 import {Book, BookOpen, Home, MoreHorizontal, Truck} from 'react-feather';
 import {usePathname, useRouter} from 'next/navigation';
 import {useRouteTransition} from '@/components/navigation/RouteTransitionProvider';
+import {useFetcher} from '@/app/hooks/useFetcher';
+import {API_ENDPOINTS} from '@/lib/api';
 
 const items = [
   {label: 'Dashboard', href: '/home', icon: Home},
@@ -22,6 +24,9 @@ export default function MobileBottomNav({onMoreOpen}: {onMoreOpen: () => void}) 
   const pathname = usePathname();
   const router = useRouter();
   const {startNavigation} = useRouteTransition();
+  const {data: currentUser} = useFetcher(API_ENDPOINTS.CURRENT_USER);
+  const showSuppliers = Boolean(currentUser) && currentUser.role?.toString().toLowerCase() !== 'supplier';
+  const visibleItems = items.filter((item) => item.href !== '/suppliers' || showSuppliers);
 
   const navigate = (href: string, label: string) => {
     startNavigation(`Opening ${label}...`);
@@ -30,8 +35,8 @@ export default function MobileBottomNav({onMoreOpen}: {onMoreOpen: () => void}) 
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-10px_24px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden">
-      <div className="mx-auto grid max-w-md grid-cols-5 items-end gap-1">
-        {items.map((item) => {
+      <div className={clsx('mx-auto grid max-w-md items-end gap-1', showSuppliers ? 'grid-cols-5' : 'grid-cols-4')}>
+        {visibleItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(pathname, item.href);
 

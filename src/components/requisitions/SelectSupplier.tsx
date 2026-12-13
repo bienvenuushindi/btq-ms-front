@@ -4,7 +4,7 @@ import React, {useState} from 'react';
 import SearchSupplierResults from '@/components/requisitions/SearchSupplierResults';
 import {updateUrl} from '@/lib/helper';
 
-export default function SelectSupplier({action, productId, supplierId}) {
+export default function SelectSupplier({action, productId, supplierId, onlySelling = false}) {
   const [url, setUrl] = useState<string | null>(null);
   const updateParams = (newFilters) => {
     const query = newFilters?.q?.trim?.() || '';
@@ -13,7 +13,10 @@ export default function SelectSupplier({action, productId, supplierId}) {
       return;
     }
 
-    setUrl(updateUrl(API_ENDPOINTS.SEARCH_SUPPLIERS(productId), {q: query}));
+    setUrl(updateUrl(API_ENDPOINTS.SEARCH_SUPPLIERS(productId), {
+      q: query,
+      selling: onlySelling ? 'true' : null,
+    }));
   }
   return (
     <div className="w-full">

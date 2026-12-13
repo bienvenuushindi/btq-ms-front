@@ -8,7 +8,7 @@ export default function ModalHeader({title, closeModal, titleClassName}:{title: 
         {title}
       </h3>
       <Button size="small" intent="text" onClick={closeModal} type="button"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 hover:bg-orange-50 hover:text-primary sm:h-10 sm:w-10 sm:rounded-2xl"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-orange-50 hover:text-primary"
               data-modal-hide="popup-modal">
         <svg className="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
              viewBox="0 0 14 14">

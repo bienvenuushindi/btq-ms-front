@@ -22,7 +22,7 @@ export default function Form({fields, handleSubmit}: {
                     {Object.keys(fields).map((key, index) => (
                         <section key={key} className="oasis-panel w-full min-w-0 p-3 sm:p-4 lg:p-6">
                             <div className="mb-4 sm:mb-5">
-                                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:text-xs sm:tracking-[0.28em]">
+                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 sm:text-xs sm:tracking-[0.28em]">
                                     {index === 0 ? 'Details' : 'Classification'}
                                 </p>
                                 <h3 className="mt-1.5 font-display text-base font-bold text-slate-900 sm:mt-2 sm:text-xl md:text-[1.35rem]">
